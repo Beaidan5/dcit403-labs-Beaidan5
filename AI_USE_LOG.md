@@ -6,3 +6,4 @@ Copy the rows for each lab into that lab's report.
 | Date | Lab | Tool | What I asked | What I used | What I changed or checked |
 |---|---|---|---|---|---|
 | | | | | | |
+| 3 Dec | Lab 1 | Claude | Step-by-step guidance; drafts of notes, PEAS, facts, bot, tests and concept check | Code and document drafts | Ran all steps and 9 tests; found the test 9 sentence-limit loophole; checked the fix and re-ran every test |
