@@ -1,0 +1,9 @@
+Discovered: check_stock, search_items, list_expiring, record_sale
+
+Q: Sell 2 packs of amoxicillin 250mg
+  tool: record_sale {'item': 'amoxicillin', 'qty': 2, 'strength': '250mg'}
+A: 2 packs of Amoxicillin 250 mg sold. Total: GH₵45.00. Remaining stock: 10 packs.
+
+Q: Sell 100 packs of amoxicillin 250mg
+  tool: record_sale {'item': 'amoxicillin', 'qty': 100, 'strength': '250mg'}
+A: Only 10 packs of amoxicillin 250 mg are in stock; cannot sell 100 packs.

@@ -42,7 +42,29 @@ def list_expiring(days: int) -> list[dict]:
     today = date.today()
     soon = [{**row, "days_left": (date.fromisoformat(row["expiry_date"]) - today).days} for row in stock_rows()]
     return sorted([row for row in soon if row["days_left"] <= days], key=lambda row: row["days_left"])
-
+@app.tool()
+def record_sale(item: str, strength: str, qty: int) -> dict:
+    """Record a sale and reduce stock. Needs the item name, its exact strength (e.g. "250mg")
+    and the number of packs sold. Refuses expired items and sales larger than the stock."""
+    if qty <= 0:
+        return {"ok": False, "reason": "Quantity must be at least 1 pack."}
+    rows = stock_rows()
+    hits = [r for r in rows if item.lower() in r["item"].lower() and strength.lower() == r["strength"].lower()]
+    if not hits:
+        return {"ok": False, "reason": f"No {item} {strength} in stock records."}
+    if len(hits) > 1:
+        return {"ok": False, "reason": "More than one product matches; give the full item name."}
+    row = hits[0]
+    if date.fromisoformat(row["expiry_date"]) < date.today():
+        return {"ok": False, "reason": f"{row['item']} {row['strength']} expired on {row['expiry_date']}; do not sell."}
+    have = int(row["quantity"])
+    if qty > have:
+        return {"ok": False, "reason": f"Only {have} packs left; cannot sell {qty}."}
+    row["quantity"] = str(have - qty)
+    save_rows(rows)
+    total = round(qty * float(row["unit_price_ghs"]), 2)
+    return {"ok": True, "item": row["item"], "strength": row["strength"], "sold": qty,
+            "total_ghs": total, "remaining": have - qty}
 
 if __name__ == "__main__":
     app.run()

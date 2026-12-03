@@ -1,0 +1,3 @@
+{'ok': False, 'reason': 'Only 12 packs left; cannot sell 500.'}
+{'ok': False, 'reason': 'Quantity must be at least 1 pack.'}
+{'ok': False, 'reason': 'No panadol 500mg in stock records.'}
