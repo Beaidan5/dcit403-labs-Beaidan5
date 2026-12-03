@@ -29,7 +29,10 @@ def check_stock(item: str, strength: str = "") -> list[dict]:
 
 @app.tool()
 def search_items(term: str) -> list[dict]:
-    """Search item names, strengths and forms for a word such as "cream" or "capsules"."""
+       """Search item names, strengths and forms for a word. Stock uses generic names only:
+    no brand names and no column for what a medicine treats. For a brand (Panadol -> paracetamol)
+    or a condition (malaria -> artemether, lumefantrine, artesunate; fever or pain -> paracetamol,
+    ibuprofen; diarrhoea -> oral rehydration salts) search each generic name instead."""
     term = term.lower()
     return [row for row in stock_rows()
             if term in row["item"].lower() or term in row["strength"].lower() or term in row["form"].lower()]

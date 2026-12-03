@@ -17,7 +17,9 @@ SERVER = StdioServerParameters(command=sys.executable, args=[str(HERE / "server.
 
 INSTRUCTIONS = ("You assist the staff of a small pharmacy in Kumasi. Use the tools to answer stock, "
                 "price and expiry questions, and to record sales. Report only what the tools return. "
-                "Keep replies short.")
+                "If an item's expiry date has passed, say it is expired and must not be sold. "
+                "Before record_sale: if the user gave a brand name or no strength, do not sell; "
+                "name the generic match and ask them to confirm the strength. Keep replies short.")
 
 
 class PharmacyAgent:
