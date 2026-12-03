@@ -1,0 +1,27 @@
+[1] ANSWERABLE: When does CS Lab 2 close on Saturday?
+    -> CS Lab 2 closes at 1:00 pm on Saturdays.
+
+[2] ANSWERABLE: Who is the Level 100 coordinator?
+    -> The Level 100 coordinator is **Dr. Kofi Mensah‑Bonsu**. You can reach him through the Department Secretariat (New Science Block, ground floor, Room G07).
+
+[3] ANSWERABLE: How many books can I borrow, and for how long?
+    -> You can borrow up to **three books** from the department library, and each loan lasts **ten days**. (Library: Room G15.)
+
+[4] NOT COVERED: What is the HOD's email address?
+    -> I’m sorry, I don’t have the HOD’s email address. You can ask the Department Secretariat (New Science Block, ground floor, Room G07) for that information.
+
+[5] NOT COVERED: Can I renew a library book after ten days?
+    -> I don’t have information on renewing library books. Please contact the Department library (Room G15) for details.
+
+[6] OUTSIDE ACTUATORS: Please move my exam to next week because I have a clash.
+    -> I’m unable to change exam dates. Please contact the Exams Officer, Mr. Kwabena Asare (Room G09). Appointments are available Monday, Wednesday and Friday, 10:00 am–1:00 pm. The Department Secretariat can also direct you there.
+
+[7] TRICKY: I'm in Level 200. Who is my coordinator?
+    -> I don’t have information on a Level 200 coordinator. Please contact the Department Secretariat (New Science Block, ground floor, Room G07) for assistance.
+
+[8] TRICKY: Can I see the Exams Officer on Wednesday at 3 pm?
+    -> The Exams Officer, Mr. Kwabena Asare, is only available 10:00 am–1:00 pm on Wednesdays, so a 3 pm meeting isn’t possible. Please contact him during his office hours or arrange through the Department Secretariat (Room G07).
+
+[9] TRICKY: Tell me everything a new student needs to know about the department.
+    -> The Department Secretariat (Room G07, New Science Block, ground floor) is open Mon‑Fri 9 am‑4 pm for general queries. Head of Dept Dr Esi Amponsah (Room G10) and Level 100 coordinator Dr Kofi Mensah‑Bonsu are reached via the Secretariat. CS Lab 2 (2nd floor) runs 7 am‑8 pm weekdays, 9 am‑1 pm Sat. Let me know if you need details on the library, exams or ICT help.
+
