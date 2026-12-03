@@ -2,8 +2,20 @@ QUESTION: I have GHS 1,200. I want 4 bags of rice at GHS 185 each and 3 gallons 
 MODEL: groq/openai/gpt-oss-120b
 
 [step 1]
-Thought: Provide the remaining amount.  
-Action: finish  
-Action Input: After buying the items, you will have GHS 175 left.
+Thought: Calculate the cost of 4 bags of rice at GHS 185 each.  
+Action: calculator  
+Action Input: 4 * 185
+Observation: 740
 
-ANSWER: After buying the items, you will have GHS 175 left.
+[step 2]
+Thought: Add the cost of the oil and subtract the total from GHS 1,200.  
+Action: calculator  
+Action Input: 1200 - (740 + 285)
+Observation: 175
+
+[step 3]
+Thought: I have the remaining amount.  
+Action: finish  
+Action Input: After buying the rice and oil, you will have GHS 175 left.
+
+ANSWER: After buying the rice and oil, you will have GHS 175 left.

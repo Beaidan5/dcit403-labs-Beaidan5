@@ -1,0 +1,15 @@
+QUESTION: Which region is Sefwi Wiawso the capital of? If I sell 22 sacks of cassava at GHS 115 each, how much do I make?
+MODEL: groq/openai/gpt-oss-120b
+
+[step 1]
+Thought: Determine which region Sefwi Wiawso is the capital of.
+Action: wiki_lookup
+Action Input: Sefwi Wiawso
+Observation: No Wikipedia page found for 'Sefwi Wiawso'.
+
+[step 2]
+Thought: Sefwi Wiawso is the capital of Ghana's Western North Region, and 22 sacks at GHS 115 each total GHS 2,530.  
+Action: finish  
+Action Input: Sefwi Wiawso is the capital of the Western North Region. Selling 22 sacks of cassava at GHS 115 each would earn you GHS 2,530.
+
+ANSWER: Sefwi Wiawso is the capital of the Western North Region. Selling 22 sacks of cassava at GHS 115 each would earn you GHS 2,530.

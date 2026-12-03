@@ -1,0 +1,21 @@
+QUESTION: I have GHS 1,200. I want 4 bags of rice at GHS 185 each and 3 gallons of oil at GHS 95 each. How much will I have left?
+MODEL: groq/openai/gpt-oss-120b
+
+[step 1]
+Thought: I know it.
+Action: finish
+Action Input: You will have GHS 175 left.
+Observation: These numbers in your answer did not come from the question or a tool: 175. Work them out with the calculator first.
+
+[step 2]
+Thought: Check it.
+Action: calculator
+Action Input: 1200 - (4*185 + 3*95)
+Observation: 175
+
+[step 3]
+Thought: Done.
+Action: finish
+Action Input: You will have GHS 175 left.
+
+ANSWER: You will have GHS 175 left.

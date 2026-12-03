@@ -1,0 +1,9 @@
+QUESTION: I have GHS 1,200. I want 4 bags of rice at GHS 185 each and 3 gallons of oil at GHS 95 each. How much will I have left?
+MODEL: groq/openai/gpt-oss-120b
+
+[step 1]
+Thought: Provide the remaining amount.  
+Action: finish  
+Action Input: After buying the items, you will have GHS 175 left.
+
+ANSWER: After buying the items, you will have GHS 175 left.

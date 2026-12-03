@@ -33,6 +33,11 @@ WORKED_EXAMPLE = [
 
 STEP = re.compile(r"^Action:\s*(\w+)\s*\nAction Input:\s*(.*)", re.DOTALL | re.MULTILINE)
 NEXT_PART = re.compile(r"Thought:|Observation:|\nAction:")
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def numbers_in(text):
+    return {float(n.replace(",", "")) for n in NUMBER.findall(text)}
 
 
 class ReActAgent:
@@ -104,19 +109,27 @@ class ReActAgent:
                     {"role": "user", "content": question}]
         trace = [f"QUESTION: {question}", f"MODEL: {self.model}"]
         answer = None
+        seen = numbers_in(question)
         for step in range(1, self.max_steps + 1):
             reply = self.first_step_only(self.ask_model(messages))
             messages.append({"role": "assistant", "content": reply})
             trace += ["", f"[step {step}]", reply]
             action, value = self.parse(reply)
-            if action == "finish" and not self.looks_garbled(value):
+            unchecked = numbers_in(value or "") - seen if action == "finish" else set()
+            if action == "finish" and not self.looks_garbled(value) and not unchecked:
                 answer = value
                 trace.append(f"\nANSWER: {answer}")
                 break
-            if action == "finish":
+            if action == "finish" and unchecked:
+                shown = ", ".join(f"{n:g}" for n in sorted(unchecked))
+                observation = (f"These numbers in your answer did not come from the question or a tool: {shown}. "
+                               "Work them out with the calculator first.")
+            elif action == "finish":
                 observation = "Your answer was empty or unreadable. Write it again as a clear sentence."
             else:
                 observation = self.observe(action, value)
+            if action in self.tools:
+                seen |= numbers_in(str(observation))
             messages.append({"role": "user", "content": f"Observation: {observation}"})
             trace.append(f"Observation: {observation}")
             time.sleep(1)
