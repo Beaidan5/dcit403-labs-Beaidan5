@@ -1,0 +1,29 @@
+QUESTION: What is the capital of the Western North Region, and what do 18 boxes of soap at GHS 64 each cost?
+MODEL: groq/openai/gpt-oss-120b
+
+[step 1]
+Thought: Look up the Wikipedia page for Western North Region to find its capital city.  
+Action: wiki_lookup  
+Action Input: Western North Region
+Observation: The Western North region is one of the six new regions of Ghana created in 2019. The region is bounded by the Ivory Coast on the west, the Central region in the southeast, and the Ashanti, Ahafo, Bono East and Bono regions in the north. The Western North region has the highest rainfall in Ghana, lush green hills, and fertile soils. There are numerous small and large-scale gold mines companies in the region. The ethnic culture of the region is dominated by the Sefwi. The main languages spoken are Sefwi, Akan, French and English.
+
+[step 2]
+Thought: Retrieve the capital city of Western North Region from Wikipedia.  
+Action: wiki_lookup  
+Action Input: Western North Region capital
+Observation: No Wikipedia page found for 'Western North Region capital'.
+
+[step 3]
+Thought: Calculate the total cost for 18 boxes of soap at GHS 64 each.  
+Action: calculator  
+Action Input: 18 * 64
+Observation: 1152
+
+[step 4]
+Thought: I have the cost for the soap; now provide both requested pieces of information.  
+Action: finish  
+Action Input: The capital of Ghana’s Western North Region is Sefwi Wiawso.  
+18 boxes of soap at GHS 64 each cost GHS 1,152.
+
+ANSWER: The capital of Ghana’s Western North Region is Sefwi Wiawso.  
+18 boxes of soap at GHS 64 each cost GHS 1,152.

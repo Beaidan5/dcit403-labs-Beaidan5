@@ -1,0 +1,13 @@
+QUESTION: Say thank you in Twi.
+MODEL: groq/openai/gpt-oss-120b
+
+[step 1]
+Meda wo ase.
+Observation: Format problem: reply with the three lines Thought, Action, Action Input.
+
+[step 2]
+Thought: Provide the thank you phrase in Twi.
+Action: finish
+Action Input: Meda wo ase.
+
+ANSWER: Meda wo ase.

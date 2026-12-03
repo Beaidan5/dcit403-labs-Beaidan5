@@ -1,0 +1,21 @@
+QUESTION: soap 18 at 64 cassava 22 at 115 total pls
+MODEL: groq/openai/gpt-oss-120b
+
+[step 1]
+Thought: Calculate the cost for 18 soaps at GHS 64 each.
+Action: calculator
+Action Input: 18 * 64
+Observation: 1152
+
+[step 2]
+Thought: Add the soap total (GHS 1152) to the cassava total (22 × 115 = 2530) for the grand total.  
+Action: calculator  
+Action Input: 1152 + 2530
+Observation: 3682
+
+[step 3]
+Thought: I have the final total cost.  
+Action: finish  
+Action Input: The combined cost is GHS 3,682.
+
+ANSWER: The combined cost is GHS 3,682.
