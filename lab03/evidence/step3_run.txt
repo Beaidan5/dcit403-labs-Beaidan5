@@ -1,0 +1,5 @@
+Discovered: check_stock, search_items, list_expiring
+
+Q: What does amoxicillin 250mg cost?
+  tool: check_stock {'item': 'amoxicillin', 'strength': '250mg'}
+A: Amoxicillin 250 mg (capsules, pack of 21) costs GH₵ 22.50.
