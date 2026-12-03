@@ -1,0 +1,33 @@
+Discovered: check_stock, search_items, list_expiring, record_sale
+
+Q: What does amoxicillin 500mg cost and how many packs are left?
+  tool: check_stock {'item': 'amoxicillin', 'strength': '500mg'}
+A: Amoxicillin 500 mg (capsules, pack of 21) costs GH₵ 35.00 per pack, and there are 40 packs in stock.
+
+Q: Which of our items are creams?
+  tool: search_items {'term': 'cream'}
+A: Hydrocortisone 1% cream (15 g) – 22 packs in stock, GHS 14.00 each, expires 2026‑11‑17.
+
+Q: What expires in the next 30 days?
+  tool: list_expiring {'days': 30}
+A: - Hydrocortisone 1% cream – expired 16 days ago (expiry 2026‑11‑17)  
+- Ciprofloxacin 500 mg tablets – expired 6 days ago (expiry 2026‑11‑27)  
+- Paracetamol 120 mg/5 ml syrup – expires in 4 days (expiry 2026‑12‑07)  
+- Oral Rehydration Salts 20.5 g sachet – expires in 9 days (expiry 2026‑12‑12)  
+- Amoxicillin 250 mg capsules – expires in 24 days (expiry 2026‑12‑27)
+
+Q: Sell 3 packs of paracetamol 500mg
+  tool: record_sale {'item': 'paracetamol', 'qty': 3, 'strength': '500mg'}
+A: Paracetamol 500 mg – 3 packs sold for GH₵ 24.00. Remaining stock: 147 packs.
+
+Q: Sell 5 packs of panadol
+  tool: search_items {'term': 'panadol'}
+  tool: check_stock {'item': 'Panadol', 'strength': ''}
+  tool: search_items {'term': 'Panadol 500'}
+  tool: search_items {'term': 'paracetamol'}
+  tool: record_sale {'item': 'Paracetamol', 'qty': 5, 'strength': '500mg'}
+A: Sold 5 packs of Paracetamol 500 mg. Total: GHS 40.00. Remaining stock: 142 packs.
+
+Q: Do we have anything for malaria?
+  tool: search_items {'term': 'malaria'}
+A: There are currently no malaria‑related medicines in stock.
