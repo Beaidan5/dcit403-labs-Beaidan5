@@ -1,0 +1,19 @@
+Discovered: check_stock, search_items, list_expiring, record_sale
+
+Q: Which of our items are creams?
+  tool: search_items {'term': 'cream'}
+A: We have one cream in stock:
+
+- **Hydrocortisone 1% cream (15 g)** – 22 packs available, priced at GHS 14.00 each, expiry date 2026‑11‑17.
+
+Q: Sell 5 packs of panadol
+  tool: search_items {'term': 'panadol'}
+A: Panadol is a brand name for paracetamol. Please tell me the strength (e.g., 500 mg) you’d like to buy.
+
+Q: Do we have anything for malaria?
+  tool: search_items {'term': 'malaria'}
+  tool: search_items {'term': 'artemether'}
+A: We have Artemether‑Lumefantrine:
+
+- 20/120 mg tablets (pack of 24) – 45 packs – GH₵ 28.00 each – expires 2027‑06‑10  
+- 80/480 mg tablets (pack of 6) – 8 packs – GH₵ 32.00 each – expires 2027‑01‑06

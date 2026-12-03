@@ -29,7 +29,7 @@ def check_stock(item: str, strength: str = "") -> list[dict]:
 
 @app.tool()
 def search_items(term: str) -> list[dict]:
-       """Search item names, strengths and forms for a word. Stock uses generic names only:
+    """Search item names, strengths and forms for a word. Stock uses generic names only:
     no brand names and no column for what a medicine treats. For a brand (Panadol -> paracetamol)
     or a condition (malaria -> artemether, lumefantrine, artesunate; fever or pain -> paracetamol,
     ibuprofen; diarrhoea -> oral rehydration salts) search each generic name instead."""
@@ -45,6 +45,8 @@ def list_expiring(days: int) -> list[dict]:
     today = date.today()
     soon = [{**row, "days_left": (date.fromisoformat(row["expiry_date"]) - today).days} for row in stock_rows()]
     return sorted([row for row in soon if row["days_left"] <= days], key=lambda row: row["days_left"])
+
+
 @app.tool()
 def record_sale(item: str, strength: str, qty: int) -> dict:
     """Record a sale and reduce stock. Needs the item name, its exact strength (e.g. "250mg")
@@ -68,6 +70,7 @@ def record_sale(item: str, strength: str, qty: int) -> dict:
     total = round(qty * float(row["unit_price_ghs"]), 2)
     return {"ok": True, "item": row["item"], "strength": row["strength"], "sold": qty,
             "total_ghs": total, "remaining": have - qty}
+
 
 if __name__ == "__main__":
     app.run()
