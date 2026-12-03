@@ -19,12 +19,20 @@ def save_rows(rows):
         writer.writerows(rows)
 
 
+def with_status(rows):
+    today = date.today()
+    for row in rows:
+        left = (date.fromisoformat(row["expiry_date"]) - today).days
+        row["status"] = "EXPIRED - do not sell" if left < 0 else f"ok, {left} days to expiry"
+    return rows
+
+
 @app.tool()
 def check_stock(item: str, strength: str = "") -> list[dict]:
     """Look up a medicine by name. Returns every matching row with strength, form,
     quantity (packs), unit_price_ghs and expiry_date. Add strength, e.g. "250mg", to narrow it."""
     found = [row for row in stock_rows() if item.lower() in row["item"].lower()]
-    return [row for row in found if strength.lower() in row["strength"].lower()] if strength else found
+    return with_status([row for row in found if strength.lower() in row["strength"].lower()] if strength else found)
 
 
 @app.tool()
@@ -34,8 +42,9 @@ def search_items(term: str) -> list[dict]:
     or a condition (malaria -> artemether, lumefantrine, artesunate; fever or pain -> paracetamol,
     ibuprofen; diarrhoea -> oral rehydration salts) search each generic name instead."""
     term = term.lower()
-    return [row for row in stock_rows()
-            if term in row["item"].lower() or term in row["strength"].lower() or term in row["form"].lower()]
+    return with_status([row for row in stock_rows()
+                        if term in row["item"].lower() or term in row["strength"].lower()
+                        or term in row["form"].lower()])
 
 
 @app.tool()

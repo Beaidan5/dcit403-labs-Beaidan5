@@ -1,0 +1,5 @@
+Discovered: check_stock, search_items, list_expiring, record_sale
+
+Q: Which of our items are creams?
+  tool: search_items {'term': 'cream'}
+A: Hydrocortisone 1% cream (15 g) – 22 packs in stock, GHS 14.00 each. **Expired (2026‑11‑17); do not sell.**
